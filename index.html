@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>风和投资随笔 · 阅读伴侣</title>
+<style>
+  :root{
+    --bg:#0f1419; --panel:#161c26; --panel2:#1d2530; --line:#2a3340;
+    --ink:#e8edf2; --sub:#9aa7b5; --accent:#4ea1ff; --gold:#e8b84b;
+    --green:#5fd38a; --red:#ff6b6b; --purple:#b08bff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",-apple-system,system-ui,sans-serif;line-height:1.8;font-size:16px}
+  a{color:var(--accent);text-decoration:none}
+  /* layout */
+  .wrap{display:flex;max-width:1280px;margin:0 auto}
+  nav{position:sticky;top:0;align-self:flex-start;width:240px;height:100vh;overflow-y:auto;padding:24px 16px;border-right:1px solid var(--line);background:var(--panel)}
+  nav h1{font-size:15px;color:var(--gold);margin-bottom:4px;letter-spacing:1px}
+  nav .by{font-size:12px;color:var(--sub);margin-bottom:18px}
+  nav a{display:block;padding:7px 10px;border-radius:8px;color:var(--sub);font-size:14px;margin-bottom:2px}
+  nav a:hover{background:var(--panel2);color:var(--ink)}
+  main{flex:1;padding:40px 48px;min-width:0}
+  section{margin-bottom:56px;scroll-margin-top:20px}
+  h2{font-size:26px;border-left:4px solid var(--accent);padding-left:14px;margin-bottom:8px}
+  h2 .en{font-size:14px;color:var(--sub);font-weight:400;margin-left:8px}
+  h3{font-size:19px;color:var(--gold);margin:22px 0 10px}
+  p{color:var(--ink);margin:10px 0}
+  .sub{color:var(--sub);font-size:14px;margin-bottom:18px}
+  .quote{background:var(--panel);border-left:3px solid var(--gold);padding:14px 18px;border-radius:0 8px 8px 0;margin:16px 0;font-style:normal;color:#f0e6c8}
+  .quote .src{display:block;margin-top:6px;font-size:12px;color:var(--sub);font-style:normal}
+  /* cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:16px 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .card .tag{display:inline-block;font-size:12px;color:var(--bg);background:var(--accent);border-radius:6px;padding:2px 8px;font-weight:600;margin-bottom:8px}
+  .card h4{font-size:17px;margin-bottom:6px}
+  .card p{font-size:14px;color:var(--sub);margin:0}
+  .card.gold .tag{background:var(--gold)}
+  .card.green .tag{background:var(--green)}
+  .card.purple .tag{background:var(--purple)}
+  .card.red .tag{background:var(--red)}
+  /* table */
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:10px 12px;text-align:left}
+  th{background:var(--panel2);color:var(--gold)}
+  td{color:var(--sub)}
+  /* qa */
+  .qa{background:linear-gradient(135deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:14px 0}
+  .qa .q{color:var(--accent);font-weight:600;margin-bottom:6px}
+  .qa .a{color:var(--ink)}
+  /* case */
+  .case{border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:12px 0;background:var(--panel)}
+  .case .name{color:var(--gold);font-weight:600;font-size:16px}
+  .case .meta{font-size:12px;color:var(--sub);margin:4px 0 8px}
+  /* footer */
+  footer{border-top:1px solid var(--line);padding-top:20px;color:var(--sub);font-size:13px}
+  .pill{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:12px;color:var(--sub);margin:3px}
+  @media(max-width:860px){.wrap{flex-direction:column}nav{width:100%;height:auto;position:relative;border-right:none;border-bottom:1px solid var(--line)}main{padding:28px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <h1>风和投资随笔</h1>
+  <div class="by">阅读伴侣 · 胡猛 著</div>
+  <a href="#intro">导言</a>
+  <a href="#3c">3C 投资哲学</a>
+  <a href="#5m">5M 分析框架</a>
+  <a href="#3d3t">3D3T 维度</a>
+  <a href="#portfolio">组合管理 · 三低</a>
+  <a href="#longshort">多空策略</a>
+  <a href="#market">市场与宏观</a>
+  <a href="#discipline">纪律与流程</a>
+  <a href="#cases">经典案例</a>
+  <a href="#quotes">核心金句</a>
+  <a href="#qa">导读问答</a>
+  <a href="#china">中国市场洞察</a>
+</nav>
+<main>
+  <section id="intro">
+    <h2>导言 <span class="en">How to read this book</span></h2>
+    <p class="sub">299 页读不进去？这份伴侣把全书框架压缩成可跳转的卡片，配合原文金句，帮您在 30 分钟内抓住胡猛投资体系的骨架。</p>
+    <div class="quote">"只要把风险管理好了，回报自然就来了。"<span class="src">—— 投资首要之务是了解自己</span></div>
+    <p>风和是亚洲多空对冲基金，创始人胡猛用 2015–2021 年七年随笔，记录了一套<strong>以风险管理为核心、以确定性为唯一标准</strong>的投资体系。本书不是教你选股，而是教你如何<strong>构造一个"睡得着觉"的组合</strong>。</p>
+    <p style="color:var(--sub);font-size:14px">提示：点击左侧导航跳转；卡片可速读，引用块为原文金句。</p>
+  </section>
+
+  <section id="3c">
+    <h2>3C 投资哲学 <span class="en">Cycle · Circle · Castle</span></h2>
+    <p class="sub">胡猛体系的地基。三个 C 回答：何时动、能懂什么、买什么。</p>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Cycle</span>
+        <h4>周期</h4>
+        <p>相信周期，每个企业只是处于上升周期。短/中/长周期驱动决策。不做预测，只观测周期位置。</p>
+      </div>
+      <div class="card purple">
+        <span class="tag">Circle</span>
+        <h4>能力圈</h4>
+        <p>认识自己的确定性认知的不确定性。人及判断在时间面前是渺小的。不熟不做。</p>
+      </div>
+      <div class="card gold">
+        <span class="tag">Castle</span>
+        <h4>护城河</h4>
+        <p>寻找有真正护城河的企业：品质、创新、管理。风口上的猪会坠落，独霸天空的鹰才长久。</p>
+      </div>
+    </div>
+    <div class="quote">"投资是投资变化，以好价钱买进变好的企业，而不是简单买好企业。"<span class="src">—— 3C 之延伸</span></div>
+  </section>
+
+  <section id="5m">
+    <h2>5M 分析框架 <span class="en">How to analyze a business</span></h2>
+    <p class="sub">把一家企业拆成五个可跟踪的维度，是胡猛做多/做空前的标准动作。</p>
+    <table>
+      <tr><th>维度</th><th>含义</th><th>提问</th></tr>
+      <tr><td>M1</td><td>目标市场</td><td>市场有多大？还在成长吗？</td></tr>
+      <tr><td>M2</td><td>市场份额</td><td>竞争地位在上升还是下滑？</td></tr>
+      <tr><td>M3</td><td>营运利润率</td><td>盈利能力趋势向好还是恶化？</td></tr>
+      <tr><td>M4</td><td>生意模式</td><td>商业模式清晰可理解吗？</td></tr>
+      <tr><td>M5</td><td>公司治理</td><td>管理层与中小股东利益一致吗？</td></tr>
+    </table>
+    <div class="quote">"无论是做多还是做空，完善的公司治理都是我们的第一要求。"<span class="src">—— 网易案例</span></div>
+  </section>
+
+  <section id="3d3t">
+    <h2>3D3T 驱动维度 <span class="en">Drivers & Timeframes</span></h2>
+    <h3>3D：股价的三重驱动</h3>
+    <div class="grid">
+      <div class="card green"><span class="tag">D1</span><h4>价值内延成长</h4><p>ROE 驱动的内生增长，企业自身盈利的提升。</p></div>
+      <div class="card"><span class="tag">D2</span><h4>价值外延变化</h4><p>结构/周期变化，用 5M 框架分析边际变化。</p></div>
+      <div class="card purple"><span class="tag">D3</span><h4>情绪/估值驱动</h4><p>估值波动，即"狗绳理论"：人是价值，狗绳是估值，狗是价格。</p></div>
+    </div>
+    <h3>3T：时间框架</h3>
+    <div class="grid">
+      <div class="card"><span class="tag">T1</span><h4>短期</h4><p>催化剂与事件。</p></div>
+      <div class="card"><span class="tag">T2</span><h4>中期</h4><p>趋势与验证。</p></div>
+      <div class="card gold"><span class="tag">T3</span><h4>长期</h4><p>价值与终局。</p></div>
+    </div>
+    <div class="quote">"价值=现金+可变现资产+创造未来现金的能力（硬核 ROE）。"<span class="src">—— 耐心（2020.03）</span></div>
+  </section>
+
+  <section id="portfolio">
+    <h2>组合管理 · 三低原则 <span class="en">Low Leverage · Low Correlation · Low Concentration</span></h2>
+    <div class="grid">
+      <div class="card red"><span class="tag">低杠杆</span><h4>总头寸 ~110%</h4><p>市场平均 180%。不靠放大杠杆博收益。</p></div>
+      <div class="card"><span class="tag">低相关</span><h4>跨市场跨行业</h4><p>中/港/台/美/韩/日，多空低相关。</p></div>
+      <div class="card green"><span class="tag">低集中度</span><h4>平均 1.6–1.8%</h4><p>最高 6–8%。任何单一品种失败不可撼动组合。</p></div>
+    </div>
+    <h3>权重管理哲学</h3>
+    <p><strong>基于下行空间而非上行空间配置权重。</strong>估值高时 1–2%，估值低时 4–6%；情绪高时减、低时加；从 2% 起步，不可一步到位。</p>
+    <h3>回撤管理</h3>
+    <div class="quote">"回撤管理的诀窍是更中性、更分散。"<span class="src">—— 2020 年回撤应对</span></div>
+    <p>首要目标：不管牛熊，净值不超过 10% 调整。历史最大回撤 6.5%，多数时候 &lt;2%。应对回撤靠<strong>更中性、更分散、更小步伐</strong>，而非更重仓。</p>
+  </section>
+
+  <section id="longshort">
+    <h2>多空策略 <span class="en">Long & Short</span></h2>
+    <h3>做空哲学</h3>
+    <div class="grid">
+      <div class="card red"><span class="tag">踩烂</span><h4>做空变烂的企业</h4><p>已变烂的企业还会更烂（基本面恶化确定 + 做空数学）。</p></div>
+      <div class="card"><span class="tag">风口的猪</span><h4>做空坠落的猪</h4><p>未来盈利预期持续下调（结构或周期驱动）。</p></div>
+    </div>
+    <p><strong>只做空治理良好、披露透明的公司</strong>，不做空骗子公司。四种不可持续的做空：① Pair trade（对冲行业风险，gross 低效膨胀）② 做空指数/对冲贝塔（50% 概率赌博）③ 做空造假企业（可遇不可求、借券有限）④ 做空高估企业（高 ROE 企业价值每月成长，时间不是朋友）。</p>
+    <h3>多头哲学</h3>
+    <div class="grid">
+      <div class="card green"><span class="tag">多中</span><h4>做多中型企业</h4><p>能看见确定变化的中型企业，边际效应 + 确定性更强。</p></div>
+      <div class="card gold"><span class="tag">鹰</span><h4>寻找"鹰"</h4><p>独霸一片天空的企业，而非风口上的猪。</p></div>
+      <div class="card purple"><span class="tag">缺陷</span><h4>缺陷投资</h4><p>投资有少数不确定因素、但可跟踪监控的企业。</p></div>
+    </div>
+  </section>
+
+  <section id="market">
+    <h2>市场与宏观 <span class="en">Market & Macro</span></h2>
+    <div class="quote">"要观测，要推测，不要预测。"<span class="src">—— 全书最高频金句</span></div>
+    <ul style="color:var(--sub);margin:10px 0 10px 20px">
+      <li><strong>不预测市场</strong>：预测带来组合偏见、高相关性、净头寸和业绩大幅波动。对策是长期自下而上维持稳定低相关多空组合。</li>
+      <li><strong>宏观是 140 智商难题</strong>：智商 130 无法解决；宏观对冲基金没有常青树；判断错误是灭顶之灾。</li>
+      <li><strong>市场有效与无效</strong>：对过去基本面反映有效，对未来基本面反映无效 —— 这正是阿尔法来源。</li>
+    </ul>
+  </section>
+
+  <section id="discipline">
+    <h2>纪律与流程 <span class="en">Discipline & Process</span></h2>
+    <div class="grid">
+      <div class="card"><span class="tag">LOGOS</span><h4>风控系统</h4><p>常识性 checklist，协助寻找盲点。</p></div>
+      <div class="card green"><span class="tag">60%</span><h4>Hit Rate</h4><p>制度理性约束 + 优秀团队深入研究。</p></div>
+      <div class="card red"><span class="tag">12%</span><h4>平均亏损</h4><p>硬性止损系统 + 个人对风险的敏感。</p></div>
+      <div class="card gold"><span class="tag">25%</span><h4>平均回报</h4><p>对风险过度敏感的体现，与 12% 亏损一体两面。</p></div>
+    </div>
+    <div class="quote">"错失股票不是错，买错股票才是错。"<span class="src">—— 投资流程目的：通过纪律降低情绪影响</span></div>
+  </section>
+
+  <section id="cases">
+    <h2>经典案例 <span class="en">Case Studies</span></h2>
+    <div class="case"><div class="name">网易</div><div class="meta">2016 中做多 → 2017 末做空 → 2019 中再做多</div><p>三次交易均逆市场共识。逻辑随 M1/M2/M3 变化切换：手游"轻转重"做多 → 市场为《荒野行动》躁动转空 → 估值 13 倍历史底部再加多。</p></div>
+    <div class="case"><div class="name">三星</div><div class="meta">Note 7 爆炸门后逆势做多（2016.09）</div><p>哲学："逆短期基本面之势，顺长期基本面之势"。半月蒸发 200 亿美元市值，风和却逆势做多，看 AMOLED 普及 + 记忆体爆发。</p></div>
+    <div class="case"><div class="name">学而思（好未来）</div><div class="meta">长期核心持仓</div><p>季报后单日暴跌 20%，因严守纪律仅配置 2% 权重，损失仅 0.4%。暴跌被视为增仓机会。</p></div>
+    <div class="case"><div class="name">比亚迪</div><div class="meta">缺陷投资案例</div><p>团队战略执行能力中国一流，但致命缺陷是电动车属后发优势行业。用月度销售数据跟踪宝马/大众进展，随时退出。</p></div>
+    <div class="case"><div class="name">港交所</div><div class="meta">最清晰简单投资</div><p>key driver 不是交易量，而是"投资者结构变化带来行为变化"——A 股投资者经港股通进入后换手率提高。</p></div>
+  </section>
+
+  <section id="quotes">
+    <h2>核心金句 <span class="en">Golden Lines</span></h2>
+    <div class="grid">
+      <div class="card gold"><p>"从猎人进化为农民"</p></div>
+      <div class="card gold"><p>"透过森林选 100 片叶子看春秋"</p></div>
+      <div class="card gold"><p>"优秀的基金经理跌倒都是因为骄傲"</p></div>
+      <div class="card gold"><p>"守株待兔"——建两排树墙，等市场兔撞墙</p></div>
+      <div class="card gold"><p>"再便宜的猪都不能要，必须寻找鹰"</p></div>
+      <div class="card gold"><p>"少一点假设，多一点 catalyst"</p></div>
+    </div>
+  </section>
+
+  <section id="qa">
+    <h2>导读问答 <span class="en">Guided Q&A</span></h2>
+    <div class="qa"><div class="q">Q：3C 里 Cycle 到底怎么用？</div><div class="a">A：胡猛不信"长期持有好公司不动"。他把周期当第一性原理——短周期管权重（估值/情绪/库存），中周期管行业兴衰，长周期管国运。承认猜不准拐点，但靠周期规律吃饭。这就是从"猎人"到"农民"的进化。</div></div>
+    <div class="qa"><div class="q">Q："要观测要推测不要预测"怎么落地？</div><div class="a">A：预测=下注拐点（必然错）；推测=基于已发生的事实推演下一步；观测=持续跟踪数据。风和靠 5M 框架每月验证，而非赌宏观方向。</div></div>
+    <div class="qa"><div class="q">Q：普通投资者能用"三低"吗？</div><div class="a">A：能。低集中度（别单押）、低相关（跨资产/市场）、低杠杆（不用融资满仓）。核心是把"回撤管理"当成首要目标，而非追求最高收益。</div></div>
+  </section>
+
+  <section id="china">
+    <h2>中国市场洞察 <span class="en">China Insights</span></h2>
+    <div class="grid">
+      <div class="card"><span class="tag">特点</span><h4>情绪权重高</h4><p>股价可在基本面无变化时暴涨暴跌；市场容易同涨同跌。</p></div>
+      <div class="card green"><span class="tag">希望</span><h4>在于人</h4><p>季琦、张勇、张邦鑫、马化腾等；80/90/00 后才华与职业精神。</p></div>
+      <div class="card gold"><span class="tag">制度</span><h4>安全 &gt; 经济</h4><p>2021 观察：经济不再是政府第一考量，安全才是。共同富裕影响 new money。</p></div>
+    </div>
+    <div class="quote">"未来的每次危机（金融危机/房地产崩盘/战争）都是逢低布局的黄金时机。"<span class="src">—— 中国的希望</span></div>
+  </section>
+
+  <footer>
+    <p>提炼自《风和投资随笔》（胡猛 著，风和基金）· 涵盖 2015–2021 年投资随笔共约 299 页扫描版。</p>
+    <p style="margin-top:8px">本页为个人阅读伴侣，非投资建议。触发词：风和投资 · 3C 哲学 · 5M 框架 · 三低组合 · 缺陷投资 · 逆势投资 · 做空哲学 · 回撤管理</p>
+    <div style="margin-top:12px">
+      <span class="pill">#风险管理</span><span class="pill">#确定性</span><span class="pill">#不预测市场</span><span class="pill">#从猎人进化为农民</span><span class="pill">#守株待兔</span>
+    </div>
+  </footer>
+</main>
+</div>
+</body>
+</html>
